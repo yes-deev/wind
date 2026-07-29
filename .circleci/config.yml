@@ -1,13 +1,11 @@
 version: 2.1
 
-orbs:
-  win: circleci/windows@5.1.0
-
 jobs:
   run-windows-gpu:
-    executor:
-      name: win/server-2022-gpu
-      size: "medium"
+    machine:
+      image: windows-server-2022-cuda:current
+      resource_class: windows.gpu.nvidia.medium
+    shell: powershell.exe -ExecutionPolicy Bypass
 
     steps:
       - checkout
@@ -15,7 +13,6 @@ jobs:
           name: Verify GPU Setup
           command: |
             nvidia-smi
-            nvcc --version
 
       - run:
           name: Interactive Session Keep-Alive
