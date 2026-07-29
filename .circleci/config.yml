@@ -1,23 +1,20 @@
 version: 2.1
 
+orbs:
+  win: circleci/windows@5.0.0
+
 jobs:
-  run-windows-gpu:
-    machine:
-      image: windows-server-2022-cuda:current
-      resource_class: windows.gpu.nvidia.medium
-    shell: powershell.exe -ExecutionPolicy Bypass
+  run-windows-vm:
+    executor:
+      name: win/server-2022
+      size: "medium"
 
     steps:
       - checkout
       - run:
-          name: Verify GPU Setup
-          command: |
-            nvidia-smi
-
-      - run:
           name: Interactive Session Keep-Alive
           command: |
-            Write-Host "Runner active. RDP in using SSH tunnel if needed."
+            Write-Host "Runner active. RDP in using SSH tunnel."
             while ($true) {
                 Start-Sleep -Seconds 300
                 Write-Host "Heartbeat - keeping session alive..."
@@ -27,4 +24,4 @@ jobs:
 workflows:
   gpu-pipeline:
     jobs:
-      - run-windows-gpu
+      - run-windows-vm
