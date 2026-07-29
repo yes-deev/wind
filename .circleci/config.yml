@@ -1,28 +1,22 @@
 version: 2.1
 
-# Use the official CircleCI Windows orb
 orbs:
-  win: circleci/windows@5.0
+  win: circleci/windows@5.1.0
 
 jobs:
   run-windows-gpu:
-    # Specifies Windows Server 2022 with NVIDIA GPU & CUDA runtime
     executor:
       name: win/server-2022-cuda
       size: "medium"
 
     steps:
       - checkout
-
-      # Verify NVIDIA GPU drivers and CUDA installation
       - run:
           name: Verify GPU Setup
           command: |
             nvidia-smi
             nvcc --version
 
-      # Keeps the VM alive if you plan to Rerun with SSH / RDP
-      # Prevents CircleCI from timing out after 10 mins of no terminal output
       - run:
           name: Interactive Session Keep-Alive
           command: |
@@ -31,7 +25,6 @@ jobs:
                 Start-Sleep -Seconds 300
                 Write-Host "Heartbeat - keeping session alive..."
             }
-          # Max execution cap (e.g., 2 hours)
           no_output_timeout: 2h
 
 workflows:
