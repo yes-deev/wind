@@ -6,7 +6,7 @@ orbs:
 jobs:
   run-windows-gpu:
     executor:
-      name: win/server-2022-cuda
+      name: win/server-2022-gpu
       size: "medium"
 
     steps:
